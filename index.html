@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学生AI制作PPT全场景推荐速查</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #f0f4f8; }
+  .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0f4c75, #3282b8, #00b4d8);
+    color: white;
+    border-radius: 20px;
+    padding: 40px 50px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(15,76,117,0.3);
+  }
+  .header h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; letter-spacing: 2px; }
+  .header p { font-size: 15px; opacity: 0.85; }
+
+  /* Section title */
+  .sec-title {
+    display: flex; align-items: center; gap: 12px;
+    margin: 30px 0 16px;
+  }
+  .sec-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .sec-title h2 { font-size: 17px; font-weight: 700; color: #1a1a2e; }
+  .sec-title .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 20px; color: white;
+  }
+
+  /* Cards grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+
+  /* Tool card */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid #e8eef5;
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+  .card.competition::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+  .card.water::before { background: linear-gradient(90deg, #10b981, #059669); }
+  .card.professional::before { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+  .card.free::before { background: linear-gradient(90deg, #8b5cf6, #a855f7); }
+
+  .card .scene-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px; color: white;
+    display: inline-block; margin-bottom: 10px;
+  }
+  .scene-tag.competition { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+  .scene-tag.water { background: linear-gradient(90deg, #10b981, #059669); }
+  .scene-tag.professional { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+  .scene-tag.free { background: linear-gradient(90deg, #8b5cf6, #a855f7); }
+
+  .card h3 { font-size: 17px; color: #1a1a2e; margin-bottom: 4px; }
+  .card .country { font-size: 11px; color: #94a3b8; margin-bottom: 10px; }
+  .card .stars { font-size: 14px; color: #f59e0b; letter-spacing: 1px; margin-bottom: 10px; }
+  .card .desc { font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 10px; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .card .tag-item {
+    font-size: 11px; padding: 2px 8px; border-radius: 6px;
+    background: #f1f5f9; color: #475569;
+  }
+  .card .tag-item.highlight { background: #dbeafe; color: #1d4ed8; }
+
+  /* Summary table */
+  .summary-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin: 20px 0;
+  }
+  .summary-table thead th {
+    background: linear-gradient(135deg, #0f4c75, #3282b8);
+    color: white; padding: 14px 18px; font-size: 14px;
+    text-align: left; font-weight: 600;
+  }
+  .summary-table tbody tr:nth-child(even) { background: #f8fafc; }
+  .summary-table tbody td {
+    padding: 12px 18px; font-size: 13px; color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .summary-table tbody tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 6px;
+    font-size: 11px; color: white; margin-right: 4px;
+  }
+  .badge.gold { background: #f59e0b; }
+  .badge.green { background: #10b981; }
+  .badge.blue { background: #3b82f6; }
+  .badge.purple { background: #8b5cf6; }
+
+  /* Key conclusion */
+  .conclusion {
+    background: linear-gradient(135deg, #0f4c75, #1a5276);
+    color: white; border-radius: 16px; padding: 28px 32px;
+    margin: 24px 0; box-shadow: 0 4px 20px rgba(15,76,117,0.25);
+  }
+  .conclusion h3 { font-size: 16px; margin-bottom: 14px; font-weight: 700; }
+  .conclusion .item {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 12px; font-size: 14px; line-height: 1.6;
+  }
+  .conclusion .item .icon {
+    min-width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; margin-top: 1px;
+  }
+  .icon.c1 { background: #f59e0b; }
+  .icon.c2 { background: #10b981; }
+  .icon.c3 { background: #3b82f6; }
+  .icon.c4 { background: #8b5cf6; }
+
+  /* Bottom tip */
+  .tip {
+    background: #fffbeb; border: 1px solid #fde68a;
+    border-radius: 12px; padding: 16px 20px;
+    font-size: 13px; color: #92400e; line-height: 1.7;
+    margin: 20px 0;
+  }
+
+  .page-break { page-break-after: always; }
+  @media print { body { background: white; } .card { box-shadow: none; border: 1px solid #ddd; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🎓 大学生 AI 制作 PPT 全场景方案速查</h1>
+    <p>覆盖 15 款国内外主流工具 · 竞赛 / 水课 / 专业课三大场景</p>
+  </div>
+
+  <!-- Key Conclusions -->
+  <div class="sec-title">
+    <div class="dot" style="background:#f59e0b"></div>
+    <h2>核心结论速览</h2>
+    <span class="tag" style="background:#0f4c75;font-size:11px">4条黄金法则</span>
+  </div>
+
+  <div class="conclusion">
+    <h3>🏆 按场景最优选型</h3>
+    <div class="item">
+      <div class="icon c1">1</div>
+      <div><strong>竞赛级（挑战杯 / 大创）：</strong>Gamma（视觉震撼） + Kimi Slides（内容生成）组合使用，WPS AI 作兜底</div>
+    </div>
+    <div class="item">
+      <div class="icon c2">2</div>
+      <div><strong>日常水课：</strong>百度文库 AI，核心功能完全免费，30 秒出稿，模板丰富</div>
+    </div>
+    <div class="item">
+      <div class="icon c3">3</div>
+      <div><strong>专业课汇报：</strong>理工科 → 7牛AI / 通义AI；文科 → 讯飞智文；经管 → WPS AI；设计类 → Gamma</div>
+    </div>
+    <div class="item">
+      <div class="icon c4">4</div>
+      <div><strong>预算有限（免费最大化）：</strong>百度文库AI + Canva AI + Kimi（每天3次免费）≈ 覆盖 80% 日常需求</div>
+    </div>
+  </div>
+
+  <!-- Tool Cards by Scene -->
+  <div class="sec-title">
+    <div class="dot" style="background:#ef4444"></div>
+    <h2>竞赛级工具（挑战杯 / 大创）</h2>
+    <span class="tag" style="background:#ef4444;font-size:11px">⭐⭐⭐⭐⭐ 最高规格</span>
+  </div>
+  <div class="grid">
+    <div class="card competition">
+      <span class="scene-tag competition">竞赛首选</span>
+      <h3>Gamma</h3>
+      <div class="country">🇺🇸 美国 · 行业标杆</div>
+      <div class="stars">★★★★★</div>
+      <div class="desc">AI 生成能力最强，支持网页嵌入交互式演示，视觉设计水平最高，评委体验最佳</div>
+      <div class="tags">
+        <span class="tag-item highlight">设计最强</span>
+        <span class="tag-item">交互演示</span>
+        <span class="tag-item">400积分/月</span>
+      </div>
+    </div>
+    <div class="card competition">
+      <span class="scene-tag competition">内容首选</span>
+      <h3>Kimi Slides</h3>
+      <div class="country">🇨🇳 中国 · 月之暗面</div>
+      <div class="stars">★★★★★</div>
+      <div class="desc">中文理解能力顶尖，支持长文本分析，内容逻辑严谨，生成质量高，每天3次免费</div>
+      <div class="tags">
+        <span class="tag-item highlight">中文最强</span>
+        <span class="tag-item">长文本分析</span>
+        <span class="tag-item">3次/天免费</span>
+      </div>
+    </div>
+    <div class="card competition">
+      <span class="scene-tag competition">兜底之选</span>
+      <h3>WPS AI</h3>
+      <div class="country">🇨🇳 中国 · 金山办公</div>
+      <div class="stars">★★★★☆</div>
+      <div class="desc">文档+PPT联动能力强，与Office高度兼容，中文质量好，适合经管类比赛</div>
+      <div class="tags">
+        <span class="tag-item highlight">Office兼容</span>
+        <span class="tag-item">国产优先</span>
+        <span class="tag-item">金山生态</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title">
+    <div class="dot" style="background:#10b981"></div>
+    <h2>水课速成工具（通识课 / 选修课）</h2>
+    <span class="tag" style="background:#10b981;font-size:11px">⚡ 30秒出稿</span>
+  </div>
+  <div class="grid">
+    <div class="card water">
+      <span class="scene-tag water">🥇 免费首选</span>
+      <h3>百度文库AI</h3>
+      <div class="country">🇨🇳 中国 · 百度</div>
+      <div class="stars">★★★★☆</div>
+      <div class="desc">一句话生成完整PPT，核心功能完全免费，模板库丰富，5分钟内搞定水课展示</div>
+      <div class="tags">
+        <span class="tag-item highlight">完全免费</span>
+        <span class="tag-item">30秒出稿</span>
+        <span class="tag-item">模板丰富</span>
+      </div>
+    </div>
+    <div class="card water">
+      <span class="scene-tag water">插件方案</span>
+      <h3>ChatPPT</h3>
+      <div class="country">🇨🇳 中国</div>
+      <div class="stars">★★★☆☆</div>
+      <div class="desc">作为Office/金山文档插件运行，直接在现有工具中调用AI，适合不想换工具的用户</div>
+      <div class="tags">
+        <span class="tag-item">插件式</span>
+        <span class="tag-item">操作简单</span>
+        <span class="tag-item">免费</span>
+      </div>
+    </div>
+    <div class="card water">
+      <span class="scene-tag water">模板方案</span>
+      <h3>AIPPT.cn</h3>
+      <div class="country">🇨🇳 中国</div>
+      <div class="stars">★★★☆☆</div>
+      <div class="desc">海量模板库+AI一键排版，支持Word/PDF导入，适合对模板有要求的快速制作</div>
+      <div class="tags">
+        <span class="tag-item">模板多</span>
+        <span class="tag-item">导入转换</span>
+        <span class="tag-item">免费试用</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title">
+    <div class="dot" style="background:#3b82f6"></div>
+    <h2>专业课汇报工具</h2>
+    <span class="tag" style="background:#3b82f6;font-size:11px">按专业方向选择</span>
+  </div>
+  <div class="grid">
+    <div class="card professional">
+      <span class="scene-tag professional">理工科</span>
+      <h3>7牛AI PPT</h3>
+      <div class="country">🇨🇳 中国</div>
+      <div class="stars">★★★★☆</div>
+      <div class="desc">专业学术模板库丰富，公式图表支持好，适合理工科课程汇报和学术报告</div>
+      <div class="tags">
+        <span class="tag-item highlight">学术模板</span>
+        <span class="tag-item">公式图表</span>
+        <span class="tag-item">免费</span>
+      </div>
+    </div>
+    <div class="card professional">
+      <span class="scene-tag professional">理工科</span>
+      <h3>通义AI PPT</h3>
+      <div class="country">🇨🇳 中国 · 阿里</div>
+      <div class="stars">★★★★☆</div>
+      <div class="desc">阿里大模型支持，逻辑分析能力强，适合需要严密逻辑推演的专业汇报</div>
+      <div class="tags">
+        <span class="tag-item highlight">逻辑分析</span>
+        <span class="tag-item">免费</span>
+        <span class="tag-item">阿里生态</span>
+      </div>
+    </div>
+    <div class="card professional">
+      <span class="scene-tag professional">文科</span>
+      <h3>讯飞智文</h3>
+      <div class="country">🇨🇳 中国 · 科大讯飞</div>
+      <div class="stars">★★★★☆</div>
+      <div class="desc">语音+文本双AI驱动，中文表达流畅自然，适合文学、历史、法学等文科汇报</div>
+      <div class="tags">
+        <span class="tag-item highlight">语音AI</span>
+        <span class="tag-item highlight">中文流畅</span>
+        <span class="tag-item">免费</span>
+      </div>
+    </div>
+    <div class="card professional">
+      <span class="scene-tag professional">经管</span>
+      <h3>WPS AI</h3>
+      <div class="country">🇨🇳 中国 · 金山</div>
+      <div class="stars">★★★★☆</div>
+      <div class="desc">数据表格联动强，财务图表专业，适合经管类专业课案例分析和商业汇报</div>
+      <div class="tags">
+        <span class="tag-item highlight">表格联动</span>
+        <span class="tag-item">财务图表</span>
+        <span class="tag-item">金山生态</span>
+      </div>
+    </div>
+    <div class="card professional">
+      <span class="scene-tag professional">设计类</span>
+      <h3>Canva AI</h3>
+      <div class="country">🇦🇺 澳大利亚</div>
+      <div class="stars">★★★★★</div>
+      <div class="desc">全球最大的设计平台，视觉素材库无与伦比，适合设计、传媒、广告类专业汇报</div>
+      <div class="tags">
+        <span class="tag-item highlight">素材最全</span>
+        <span class="tag-item">设计感强</span>
+        <span class="tag-item">免费基础</span>
+      </div>
+    </div>
+    <div class="card professional">
+      <span class="scene-tag professional">设计辅助</span>
+      <h3>iSlide</h3>
+      <div class="country">🇨🇳 中国</div>
+      <div class="stars">★★★★☆</div>
+      <div class="desc">PPT效率插件，内置丰富图示库和配色方案，适合在PowerPoint中辅助设计</div>
+      <div class="tags">
+        <span class="tag-item highlight">效率插件</span>
+        <span class="tag-item">配色图示</span>
+        <span class="tag-item">免费基础</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="sec-title">
+    <div class="dot" style="background:#8b5cf6"></div>
+    <h2>15款工具综合评分总表</h2>
+    <span class="tag" style="background:#8b5cf6;font-size:11px">快速对比</span>
+  </div>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>工具名称</th>
+        <th>厂商</th>
+        <th>设计美感</th>
+        <th>中文质量</th>
+        <th>免费额度</th>
+        <th>推荐场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gamma</strong></td>
+        <td><span class="badge gold">🇺🇸</span> 美国</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td>★★★★</td>
+        <td>400积分/月</td>
+        <td><span class="badge gold">竞赛</span><span class="badge purple">汇报</span></td>
+      </tr>
+      <tr>
+        <td><strong>Beautiful.ai</strong></td>
+        <td><span class="badge gold">🇺🇸</span> 美国</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td>★★★</td>
+        <td>有限免费</td>
+        <td><span class="badge blue">商务</span><span class="badge purple">汇报</span></td>
+      </tr>
+      <tr>
+        <td><strong>Tome</strong></td>
+        <td><span class="badge gold">🇺🇸</span> 美国</td>
+        <td>★★★★</td>
+        <td>★★★</td>
+        <td>500积分/月</td>
+        <td><span class="badge purple">创意</span></td>
+      </tr>
+      <tr>
+        <td><strong>Canva AI</strong></td>
+        <td><span class="badge green">🇦🇺</span> 澳大利亚</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td>★★★</td>
+        <td>免费基础</td>
+        <td><span class="badge blue">全场景</span><span class="badge purple">设计</span></td>
+      </tr>
+      <tr>
+        <td><strong>Kimi Slides</strong></td>
+        <td><span class="badge green">🇨🇳</span> 月之暗面</td>
+        <td>★★★★</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td>3次/天</td>
+        <td><span class="badge gold">竞赛</span><span class="badge blue">汇报</span></td>
+      </tr>
+      <tr>
+        <td><strong>WPS AI</strong></td>
+        <td><span class="badge green">🇨🇳</span> 金山办公</td>
+        <td>★★★★</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td>金山会员</td>
+        <td><span class="badge gold">竞赛</span><span class="badge blue">经管</span></td>
+      </tr>
+      <tr>
+        <td><strong>讯飞智文</strong></td>
+        <td><span class="badge green">🇨🇳</span> 科大讯飞</td>
+        <td>★★★★</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td>免费</td>
+        <td><span class="badge blue">文科</span></td>
+      </tr>
+      <tr>
+        <td><strong>百度文库AI</strong></td>
+        <td><span class="badge green">🇨🇳</span> 百度</td>
+        <td>★★★</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td style="color:#10b981;font-weight:700">完全免费</td>
+        <td><span class="badge green">水课</span></td>
+      </tr>
+      <tr>
+        <td><strong>ChatPPT</strong></td>
+        <td><span class="badge green">🇨🇳</span> ChatAI</td>
+        <td>★★★</td>
+        <td>★★★★</td>
+        <td style="color:#10b981;font-weight:700">免费</td>
+        <td><span class="badge green">水课</span></td>
+      </tr>
+      <tr>
+        <td><strong>AIPPT.cn</strong></td>
+        <td><span class="badge green">🇨🇳</span> 中国</td>
+        <td>★★★</td>
+        <td>★★★★</td>
+        <td>免费试用</td>
+        <td><span class="badge green">水课</span></td>
+      </tr>
+      <tr>
+        <td><strong>7牛AI PPT</strong></td>
+        <td><span class="badge green">🇨🇳</span> 中国</td>
+        <td>★★★★</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td style="color:#10b981;font-weight:700">免费</td>
+        <td><span class="badge blue">理工科</span></td>
+      </tr>
+      <tr>
+        <td><strong>通义AI PPT</strong></td>
+        <td><span class="badge green">🇨🇳</span> 阿里</td>
+        <td>★★★★</td>
+        <td style="color:#f59e0b">★★★★★</td>
+        <td style="color:#10b981;font-weight:700">免费</td>
+        <td><span class="badge blue">理工科</span><span class="badge purple">学术</span></td>
+      </tr>
+      <tr>
+        <td><strong>iSlide</strong></td>
+        <td><span class="badge green">🇨🇳</span> 中国</td>
+        <td>★★★★</td>
+        <td>★★★★</td>
+        <td>免费基础</td>
+        <td><span class="badge blue">设计辅助</span></td>
+      </tr>
+      <tr>
+        <td><strong>Prezi</strong></td>
+        <td><span class="badge gold">🇺🇸</span> 美国</td>
+        <td>★★★★</td>
+        <td>★★★</td>
+        <td>有限免费</td>
+        <td><span class="badge purple">创意展示</span></td>
+      </tr>
+      <tr>
+        <td><strong>PowerPoint Copilot</strong></td>
+        <td><span class="badge gold">🇺🇸</span> 微软</td>
+        <td>★★★★</td>
+        <td>★★★★</td>
+        <td>Copilot订阅</td>
+        <td><span class="badge blue">Office用户</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Tips -->
+  <div class="tip">
+    💡 <strong>提示：</strong>提示词质量决定生成质量——给 AI 越详细的背景信息、越清晰的受众定位，效果越好。避免"帮我做一个关于人工智能的PPT"这种模糊指令，建议包含：<strong>主题、受众是谁（评委/同学/老师）、时长要求、风格偏好</strong>。
+  </div>
+
+  <!-- Decision Guide -->
+  <div class="sec-title">
+    <div class="dot" style="background:#0f4c75"></div>
+    <h2>选型决策树</h2>
+  </div>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>你的场景</th>
+        <th>最佳工具组合</th>
+        <th>推荐理由</th>
+        <th>预期用时</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>挑战杯 / 大创</strong></td>
+        <td>Gamma + Kimi Slides</td>
+        <td>设计最强 + 中文内容最强，取长补短</td>
+        <td>2~4小时</td>
+      </tr>
+      <tr>
+        <td><strong>通识 / 选修 / 水课</strong></td>
+        <td>百度文库AI（首选）+ ChatPPT</td>
+        <td>免费、快速，模板够用</td>
+        <td>5~30分钟</td>
+      </tr>
+      <tr>
+        <td><strong>理工科专业课汇报</strong></td>
+        <td>7牛AI PPT + 通义AI PPT</td>
+        <td>学术模板丰富，逻辑分析能力强</td>
+        <td>1~2小时</td>
+      </tr>
+      <tr>
+        <td><strong>文科 / 法学 / 历史课汇报</strong></td>
+        <td>讯飞智文</td>
+        <td>中文表达最流畅自然，语音AI辅助</td>
+        <td>1~2小时</td>
+      </tr>
+      <tr>
+        <td><strong>经管 / 商科专业课</strong></td>
+        <td>WPS AI + iSlide</td>
+        <td>表格联动强，财务图表专业</td>
+        <td>1~2小时</td>
+      </tr>
+      <tr>
+        <td><strong>设计 / 传媒 / 广告课</strong></td>
+        <td>Canva AI + iSlide</td>
+        <td>视觉素材无与伦比，设计感满分</td>
+        <td>1~3小时</td>
+      </tr>
+      <tr>
+        <td><strong>预算极度有限（免费最大化）</strong></td>
+        <td>百度文库AI + Kimi + Canva基础</td>
+        <td>三款免费工具组合，覆盖80%场景</td>
+        <td>视情况</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="text-align:center; margin: 30px 0 10px; font-size:12px; color:#94a3b8;">
+    生成时间：2026-04-24 · 大学生 AI 制作 PPT 全场景方案指南
+  </div>
+</div>
+</body>
+</html>
